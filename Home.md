@@ -24,18 +24,18 @@ Designed for data engineers, analysts, and data stewards, Valiax bridges the gap
 
 ### 🧑‍💻 Chat-based Rule Creation
 
-<img width="1470" alt="chat" src="https://github.com/user-attachments/assets/deef8eff-7aec-4378-8a88-8ac3dfd9e6d4" />
+<img width="960" alt="chat" src="https://github.com/user-attachments/assets/deef8eff-7aec-4378-8a88-8ac3dfd9e6d4" />
 
 ### 📊 Rule Violation Dashboard
-<img width="1470" alt="dashboard1" src="https://github.com/user-attachments/assets/06fe24e7-bfc8-4dec-973f-673dbacb430e" />
+<img width="960" alt="dashboard1" src="https://github.com/user-attachments/assets/06fe24e7-bfc8-4dec-973f-673dbacb430e" />
 
-<img width="1470" alt="dashboard2" src="https://github.com/user-attachments/assets/dadf34cc-3d55-4c70-b4ec-96612569d520" />
+<img width="960" alt="dashboard2" src="https://github.com/user-attachments/assets/dadf34cc-3d55-4c70-b4ec-96612569d520" />
 
 ### 🗂️ Manual rule creation
 
-<img width="1470" alt="rulegeneration" src="https://github.com/user-attachments/assets/7b0249a1-e476-4400-a43a-c85cd326527d" />
+<img width="960" alt="rulegeneration" src="https://github.com/user-attachments/assets/7b0249a1-e476-4400-a43a-c85cd326527d" />
 
 
 ## 📚 Learn More
-	•	[Architecture Overview](https://github.com/thiwi/valiax/wiki/Home/Architecture)
-	•	[How to Set Up](https://github.com/thiwi/valiax/wiki/Home/Getting-Started)
+	•	
+	•	How to Set Up
