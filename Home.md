@@ -37,5 +37,5 @@ Designed for data engineers, analysts, and data stewards, Valiax bridges the gap
 
 
 ## 📚 Learn More
-	•	
+	•	[Architecture overview](https://github.com/thiwi/valiax/wiki/Architecture)
 	•	How to Set Up
