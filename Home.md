@@ -13,7 +13,7 @@ Designed for data engineers, analysts, and data stewards, Valiax bridges the gap
 ## 🚀 Key Features
 * ✅ Conversational Rule Creation - Define data quality rules using natural language — no need to write code manually.
 * 📊 Visual Dashboard - Monitor rule violations with KPI tiles, charts, and top offenders overview.
-* 🧠 LLM-Powered Intelligence - Uses a locally hosted large language model (LLM) like Mistral 3B to translate user intent into Python code.
+* 🧠 LLM-Powered Intelligence - Uses a locally hosted large language model (LLM) like Mistral 3B to translate user intent into Python code, also using ML techniques. 
 * 🔁 Rule Versioning & History - Every rule modification is stored — no logic gets lost.
 * 🧪 Rule Execution Engine - Periodically runs rules on live data and records violations.
 * 🔌 Multiple Database Connections - Easily connect to multiple Postgres and SQL instances and browse schemas.
