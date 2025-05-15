@@ -16,7 +16,7 @@ Designed for data engineers, analysts, and data stewards, Valiax bridges the gap
 * 🧠 LLM-Powered Intelligence - Uses a locally hosted large language model (LLM) like Mistral 3B to translate user intent into Python code, also using ML techniques. 
 * 🔁 Rule Versioning & History - Every rule modification is stored — no logic gets lost.
 * 🧪 Rule Execution Engine - Periodically runs rules on live data and records violations.
-* 🔌 Multiple Database Connections - Easily connect to multiple Postgres and SQL instances and browse schemas.
+* 🔌 Multiple Database Connections - Easily connect to multiple Postgres and SQL instances.
 * 🛠️ Local Deployment - Runs entirely on your machine using Docker, no cloud required.
 
 
