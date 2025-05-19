@@ -110,12 +110,8 @@ This page documents the current capabilities (“Features”) of Valiax and a de
    - SSL for Postgres, HTTPS for API
 
 ### F. Deployment & CI/CD  
-1. **Kubernetes Helm Chart**  
+1. **Kubernetes Helm Chart**  ✅
    - Configurable values: replicas, resource limits, ingress rules  
-2. **GitHub Actions Pipeline**  
-   - Build & push Docker images  
-   - Run tests (pytest, Playwright)  
-   - Deploy to a staging cluster
 
 ### G. Testing & Monitoring  
 1. **Unit & Integration Tests**  
