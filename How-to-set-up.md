@@ -1,105 +1,90 @@
-## 🚀 How to Set Up Valiax Locally
 
-This guide walks you through getting Valiax up and running on your local machine using Docker Compose. You’ll spin up all required services (PostgreSQL, Redis, FastAPI backend, LLM service, worker, and React frontend).
+# 🚀 How to Start Valiax with Kubernetes
 
-> **Note:** The code currently **mocks** responses from the `llm_service`. If you’re not actively developing LLM prompts or model integration, you can **skip starting the `llm_service` container** to save RAM/CPU.
+This guide describes how to set up and run Valiax using Minikube and Kubernetes.
 
----
+## 📁 Project Structure Overview
 
-### Prerequisites
-
-1. **Git** (v2.0+)  
-2. **Docker** (v20.10+) & **Docker Compose** (v1.29+)  
-3. **Node.js** & **npm** (only if you want to run the frontend without Docker)  
-4. **Operating System**: macOS, Linux or Windows 10+ (with WSL2)
-
----
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/your-org/valiax.git
-cd valiax
-````
----
-
-### 2. Prepare the Database
-
-Valiax ships with SQL scripts to bootstrap schemas and seed demo data:
-
-* Inspect `/backend/initdb/*.sql` to adjust schemas or sample data.
-* Docker‐Compose will automatically run these on first startup.
-
----
-
-### 3. Launch the Stack
-
-From the project root:
-
-```bash
-docker-compose up --build
+```
+valiax/
+├── additional_info.txt
+├── backend/
+├── CHANGELOG.md
+├── ecommerce-init-1/
+├── ecommerce-init-2/
+├── frontend/
+├── infra/
+│   ├── argo-run-rules-workflow.yaml
+│   ├── deployment.yml
+│   ├── rule-runner-deployment.yaml
+│   ├── rule-runner-service.yaml
+│   ├── scripts/
+│   │   ├── Dockerfile
+│   │   └── list_due_rules.py
+│   ├── start-minikube.sh
+│   └── stop-minikube.sh
+├── LICENSE
+├── llm_service/
+├── node_modules/
+├── package-lock.json
+├── package.json
+├── README.md
+├── run_tests.sh
+└── worker/
+    ├── runner/
+    │   ├── Dockerfile
+    │   ├── requirements.txt
+    │   └── run-rules.py
 ```
 
-This command will:
+## 🛠️ Prerequisites
 
-* Pull/build Docker images for **postgres**, **redis**, **backend**, **llm\_service**, **worker**, and **frontend**
-* Initialize the database
-* Start each service on its assigned port:
+- Docker
+- Minikube
+- kubectl
+- Python 3.10+
+- Git
 
-  * **PostgreSQL** → `localhost:5432`
-  * **Redis**      → `localhost:6379`
-  * **FastAPI**    → `localhost:8000`
-  * **LLM**        → `localhost:9000` *(optional if you want real LLM responses)*
-  * **Worker**     → background Celery process
-  * **Frontend**   → `localhost:3000`
+## ⏱️ Start the Cluster
 
-> If you opted to skip the `llm_service`, Docker Compose will still bring up the other containers; mocked responses will be used by the backend.
+1. Open a terminal and navigate to the `infra` folder.
+2. Run the following command:
 
-Allow 1–2 minutes for all services to come online. You’ll see log output indicating readiness.
+```bash
+./start-minikube.sh
+```
 
----
+This script:
+- Deletes and restarts Minikube with Docker driver.
+- Builds and loads all necessary images into Minikube.
+- Applies Argo Workflows controller.
+- Applies all deployments and services.
+- Starts port forwarding for the backend on `localhost:8000`.
 
-### 4. Verify & Explore
+> ⚠️ Note: The `frontend` and `llm_service` builds are currently commented out in `start-minikube.sh`. Uncomment them if you want to include them in the setup.
 
-1. **API docs**:
-   Open [http://localhost:8000/docs](http://localhost:8000/docs) to browse the FastAPI OpenAPI schema and test endpoints.
+## ✅ Verify the Setup
 
-2. **Frontend**:
-   Navigate to [http://localhost:3000/](http://localhost:3000) to launch the Valiax UI.
+To check that everything is running:
 
-3. **LLM Service** (Optional):
-   If you did start `llm_service` and want to inspect prompts or raw responses, connect a WebSocket client to `ws://localhost:9000`.
+```bash
+kubectl get pods -A
+kubectl get svc -A
+argo list -n argo
+```
 
----
+The `argo` namespace should show the scheduled workflows and their statuses.
 
-### 5. (Optional) Running Frontend or Backend Standalone
+## 🛑 Stop the Cluster
 
-* **Frontend** (without Docker):
+To gracefully shut down the Valiax environment:
 
-  ```bash
-  cd frontend
-  npm install
-  npm run dev
-  ```
+```bash
+./stop-minikube.sh
+```
 
-* **Backend** (without Docker):
-
-  ```bash
-  cd backend
-  pip install -r requirements.txt
-  uvicorn main:app --reload --host 0.0.0.0 --port 8000
-  ```
-
-Be sure to point your `.env`-driven `DATABASE_URL` and `LLM_BACKEND_URL` to the correct hosts.
+This stops port forwarding and deletes the Minikube cluster.
 
 ---
 
-### 6. Common Pitfalls
-
-* **Port conflicts**: Ensure nothing else is listening on ports **3000**, **8000**, **6379**, **5432**, **9000**.
-* **Model files**: If you start `llm_service` but haven’t placed Mistral 3B weights in `llm_service/models/`, it will fail—follow your llama.cpp setup instructions.
-
----
-
-🎉 **Congratulations!** You now have the full Valiax stack running locally with mocked LLM responses by default.
-Feel free to open issues or submit PRs if you run into any setup hiccups.
+For more details visit [https://valiax.eu](https://valiax.eu) or check out the repository: [github.com/thiwi/valiax](https://github.com/thiwi/valiax)
