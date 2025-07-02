@@ -1,3 +1,8 @@
+**2025-07-04**
+## Bugfixes and stabilized the rule execution.
+Some bugs in the Kubernetes deployment were fixed and also the execution of rules was stabilized. 
+
+
 **2025-05-23**
 ## Switched to Kubernetes
 In this update, I migrated the testing and runtime infrastructure from Docker Compose to Kubernetes. Key improvements include:
