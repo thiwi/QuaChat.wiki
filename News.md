@@ -1,6 +1,7 @@
 **2025-07-04**
 ## Bugfixes and stabilized the rule execution.
-Some bugs in the Kubernetes deployment were fixed and also the execution of rules was stabilized. 
+* Some bugs in the Kubernetes deployment were fixed and also the execution of rules was stabilized. 
+* The Chart code was optimized to be more robust.
 
 
 **2025-05-23**
