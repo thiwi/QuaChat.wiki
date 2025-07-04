@@ -7,11 +7,11 @@
 **2025-05-23**
 ## Switched to Kubernetes
 In this update, I migrated the testing and runtime infrastructure from Docker Compose to Kubernetes. Key improvements include:
-	•	Argo Workflows Integration: I integrated Argo Workflows to automate the execution of data quality rules, ensuring reliable scheduling, monitoring, and scaling.
-	•	Rule Execution Service (rule-runner): I implemented a dedicated Python-based service (rule-runner) to securely execute data validation rules within sandboxed environments, managed via Kubernetes Deployments and Services.
-	•	Scheduled Rule Evaluation: I created a CronWorkflow that triggers rule evaluations at regular intervals (minutely, hourly, daily, weekly), allowing dynamic and precise execution control.
-	•	List Due Rules Script: I developed a Python script (list_due_rules.py) to query the database for rules due for evaluation, grouping them efficiently by database connection to optimize execution.
-	•	Seed Data Corrections: I adjusted and corrected the seed data SQL script to align with the updated schema, ensuring initial data integrity and smooth database initialization.
+* Argo Workflows Integration: I integrated Argo Workflows to automate the execution of data quality rules, ensuring reliable scheduling, monitoring, and scaling.
+* Rule Execution Service (rule-runner): I implemented a dedicated Python-based service (rule-runner) to securely execute data validation rules within sandboxed environments, managed via Kubernetes Deployments and Services.
+* Scheduled Rule Evaluation: I created a CronWorkflow that triggers rule evaluations at regular intervals (minutely, hourly, daily, weekly), allowing dynamic and precise execution control.
+* List Due Rules Script: I developed a Python script (list_due_rules.py) to query the database for rules due for evaluation, grouping them efficiently by database connection to optimize execution.
+* Seed Data Corrections: I adjusted and corrected the seed data SQL script to align with the updated schema, ensuring initial data integrity and smooth database initialization.
 
 These enhancements significantly improve the scalability, robustness, and maintainability of the Valiax data quality governance platform.
 
