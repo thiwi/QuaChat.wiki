@@ -1,3 +1,7 @@
+**2025-07-07**
+## New release.
+* Version 1 was released.
+
 **2025-07-04**
 ## Bugfixes and stabilized the rule execution.
 * Some bugs in the Kubernetes deployment were fixed and also the execution of rules was stabilized. 
